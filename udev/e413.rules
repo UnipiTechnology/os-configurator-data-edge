@@ -28,7 +28,7 @@ ACTION=="add", SUBSYSTEM=="leds", DEVPATH=="*/leds/rs485-2-rxled", RUN+="/bin/sh
 ACTION=="add", SUBSYSTEM=="spi", DEVPATH=="*/spi4.0", ENV{UHELPER_LINK}="eeprom", RUN+="/usr/lib/unipi/uhelper retain mem 1 $name"
 
 ACTION=="add", SUBSYSTEM=="tpm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm dev 1 $name"
-ACTION=="add", SUBSYSTEM=="tpmrm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm devrm 1 $name"
+ACTION=="add", SUBSYSTEM=="tpmrm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm devrm 1 $name", GROUP="tss"
 
 # Quectel EC200U
 ACTION=="add|remove", SUBSYSTEM=="tty", ATTRS{idVendor}=="2c7c", ATTRS{idProduct}=="0901", DEVPATH=="*fe9c0000.xhci/usb1/1-1/1-1.2/1-1.2:1.7/tty*",  RUN+="/usr/lib/unipi/uhelper lte.1 tty_mng 1 $name"

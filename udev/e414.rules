@@ -12,4 +12,4 @@ ACTION=="add", SUBSYSTEM=="leds", DEVPATH=="*/leds/x5-led", RUN+="/usr/lib/unipi
 ACTION=="add", SUBSYSTEM=="leds", DEVPATH=="*/leds/x6-led", RUN+="/usr/lib/unipi/uhelper '' ULED6 1 $name"
 
 ACTION=="add", SUBSYSTEM=="tpm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm dev 1 $name"
-ACTION=="add", SUBSYSTEM=="tpmrm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm devrm 1 $name"
+ACTION=="add", SUBSYSTEM=="tpmrm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm devrm 1 $name", GROUP="tss"

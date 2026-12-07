@@ -21,7 +21,7 @@ ACTION=="add", SUBSYSTEM=="leds", DEVPATH=="*/leds/rs485-1-rxled", RUN+="/bin/sh
 ACTION=="add", SUBSYSTEM=="spi", DEVPATH=="*/spi4.0", ENV{UHELPER_LINK}="eeprom", RUN+="/usr/lib/unipi/uhelper retain mem 1 $name"
 
 ACTION=="add", SUBSYSTEM=="tpm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm dev 1 $name"
-ACTION=="add", SUBSYSTEM=="tpmrm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm devrm 1 $name"
+ACTION=="add", SUBSYSTEM=="tpmrm", DEVPATH=="*/spi6.1/*", RUN+="/usr/lib/unipi/uhelper tpm devrm 1 $name", GROUP="tss"
 
 
 ACTION=="add", SUBSYSTEM=="usb", DEVPATH=="*fe9c0000.xhci/usb1/1-1/1-1:1.0",  RUN+="/bin/sh -ec 'echo 1 > /sys/bus/usb/devices/1-1:1.0/1-1-port1/disable'"
